@@ -1,0 +1,32 @@
+{
+  "vulnerabilities": [
+    {
+      "id": "frontend_xss",
+      "severity": "high",
+      "description": "Unescaped user input inserted into innerHTML allowing XSS",
+      "remediation": "Use textContent or escape user input; use React's safe rendering or DOM text nodes",
+      "file": "secure_frontend.js"
+    },
+    {
+      "id": "backend_sql_injection",
+      "severity": "high",
+      "description": "Unsafely concatenated SQL query using user input",
+      "remediation": "Use parameterized queries/prepared statements (mysql2 with ? placeholders)",
+      "file": "secure_backend.js"
+    },
+    {
+      "id": "hardcoded_secret",
+      "severity": "critical",
+      "description": "Hardcoded API key present in repository",
+      "remediation": "Remove hardcoded keys, use environment variables and a secrets manager",
+      "file": "input.json"
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "critical": 1,
+    "high": 2,
+    "medium": 0,
+    "low": 0
+  }
+}

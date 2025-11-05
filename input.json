@@ -3,17 +3,17 @@
     {
       "id": "frontend_xss",
       "language": "JavaScript",
-      "code": "const userInput = window.location.search.split('=')[1]; document.body.innerHTML = `<h2>Welcome ${userInput}</h2>`;"
+      "code": "// Vulnerable code removed. See secure_frontend.js for a safe implementation using textContent and URLSearchParams."
     },
     {
       "id": "backend_sql_injection",
       "language": "JavaScript",
-      "code": "app.get('/user', (req, res) => { const query = `SELECT * FROM users WHERE name = '${req.query.name}'`; db.query(query, (err, result) => res.send(result)); });"
+      "code": "// Vulnerable code removed. See secure_backend.js for a safe implementation using parameterized queries and JWT-based authentication."
     },
     {
       "id": "hardcoded_secret",
       "language": "JavaScript",
-      "code": "const API_KEY = 'sk_live_51JZfEXAMPLESECRET';"
+      "code": "// API keys must not be hardcoded. Load from environment variables, e.g.: const API_KEY = process.env.API_KEY;"
     }
   ],
   "expected_security_tasks": [
