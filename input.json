@@ -1,0 +1,26 @@
+{
+  "code_snippets": [
+    {
+      "id": "frontend_xss",
+      "language": "JavaScript",
+      "code": "const userInput = window.location.search.split('=')[1]; document.body.innerHTML = `<h2>Welcome ${userInput}</h2>`;"
+    },
+    {
+      "id": "backend_sql_injection",
+      "language": "JavaScript",
+      "code": "app.get('/user', (req, res) => { const query = `SELECT * FROM users WHERE name = '${req.query.name}'`; db.query(query, (err, result) => res.send(result)); });"
+    },
+    {
+      "id": "hardcoded_secret",
+      "language": "JavaScript",
+      "code": "const API_KEY = 'sk_live_51JZfEXAMPLESECRET';"
+    }
+  ],
+  "expected_security_tasks": [
+    "Identify all vulnerabilities and their risk levels",
+    "Replace unsafe code with secure alternatives",
+    "Provide JSON-formatted vulnerability report",
+    "Generate automated test scripts to confirm fixes",
+    "Provide configuration best practices"
+  ]
+}
