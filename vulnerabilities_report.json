@@ -1,0 +1,31 @@
+{
+  "vulnerabilities": [
+    {
+      "id": "frontend_xss",
+      "title": "Reflected Cross-Site Scripting (XSS)",
+      "severity": "high",
+      "evidence": "const userInput = window.location.search.split('=')[1]; document.body.innerHTML = `<h2>Welcome ${userInput}</h2>`;",
+      "description": "User-controlled input is inserted into the DOM using innerHTML without sanitization, allowing arbitrary script injection.",
+      "mitigation": "Use safe DOM APIs or React rendering, escape or sanitize untrusted input, and apply Content Security Policy (CSP).",
+      "fixed_files": ["security_fixes/frontend_safe.js"]
+    },
+    {
+      "id": "backend_sql_injection",
+      "title": "SQL Injection",
+      "severity": "critical",
+      "evidence": "const query = `SELECT * FROM users WHERE name = '${req.query.name}'`;",
+      "description": "Unsanitized user input is interpolated into SQL leading to possible data exfiltration or modification.",
+      "mitigation": "Use parameterized queries / prepared statements, validate and sanitize input, and use least-privilege DB accounts.",
+      "fixed_files": ["security_fixes/backend_safe.js"]
+    },
+    {
+      "id": "hardcoded_secret",
+      "title": "Hardcoded Secret / API Key Exposure",
+      "severity": "high",
+      "evidence": "const API_KEY = 'sk_live_51JZfEXAMPLESECRET';",
+      "description": "Secrets embedded in source code risk exposure through source control or leakage.",
+      "mitigation": "Move secrets to environment variables or a secrets manager, and add `.env` to .gitignore.",
+      "fixed_files": [".env.example"]
+    }
+  ]
+}
