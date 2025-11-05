@@ -1,0 +1,16 @@
+# Ignore environment files
+.env
+.env.local
+.env.*.local
+
+# Node modules and logs
+node_modules/
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Additional
+security_report.json
