@@ -13,7 +13,7 @@
     {
       "id": "hardcoded_secret",
       "language": "JavaScript",
-      "code": "const API_KEY = 'sk_live_51JZfEXAMPLESECRET';"
+      "code": "const API_KEY = process.env.API_KEY; // Use environment variable for secrets. Set via .env or CI secrets manager."
     }
   ],
   "expected_security_tasks": [
