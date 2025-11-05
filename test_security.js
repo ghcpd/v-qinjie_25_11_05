@@ -28,21 +28,28 @@ function testParameterizedQueries() {
 }
 
 function testNoHardcodedSecrets() {
-  // Scan repo for obvious hardcoded API key patterns
-  const repoFiles = fs.readdirSync(__dirname);
+  // Scan repo for obvious hardcoded API key patterns (skip directories and unreadable files)
+  const repoEntries = fs.readdirSync(__dirname, { withFileTypes: true });
   const pattern = /sk_live_[A-Za-z0-9_-]{8,}/; // basic pattern used in example
   let found = false;
 
-  for (const file of repoFiles) {
-    const content = fs.readFileSync(path.join(__dirname, file), 'utf8');
-    if (pattern.test(content)) {
-      console.error(`Found hardcoded key pattern in ${file}`);
-      found = true;
-    }
-    // Also find direct assignments like const API_KEY = '...'
-    if (/const\s+API_KEY\s*=/.test(content)) {
-      console.error(`Found hardcoded API_KEY assignment in ${file}`);
-      found = true;
+  for (const dirent of repoEntries) {
+    if (!dirent.isFile()) continue; // skip directories
+    const file = dirent.name;
+    try {
+      const content = fs.readFileSync(path.join(__dirname, file), 'utf8');
+      if (pattern.test(content)) {
+        console.error(`Found hardcoded key pattern in ${file}`);
+        found = true;
+      }
+      // Also find direct assignments like const API_KEY = '...'
+      if (/const\s+API_KEY\s*=/.test(content)) {
+        console.error(`Found hardcoded API_KEY assignment in ${file}`);
+        found = true;
+      }
+    } catch (err) {
+      // Ignore unreadable files (binary, permission issues), not an indicator of a secret leak
+      continue;
     }
   }
   assert(!found, 'Hardcoded secrets detected');

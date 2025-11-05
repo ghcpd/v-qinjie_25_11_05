@@ -264,3 +264,84 @@ If you want, I can:
 Which follow-up would you prefer next?
 
 Made changes.
+
+BettyBetter1102: Running Node security tests...
+✅ XSS mitigation test passed
+✅ SQL injection mitigation test passed
+
+Security tests failed: EISDIR: illegal operation on a directory, read
+
+GitHub Copilot: Let me open test_security.js to locate the problematic code and prepare a fix.
+
+Read [](file:///c%3A/GenAI/Bug_Bash/v-qinjie_25_11_05/test_security.js)
+
+Proceeding to update test_security.js to avoid reading directories and handle unreadable files gracefully when scanning for hardcoded secrets.
+
+Using "Replace String in File"
+
+
+```
+
+```
+Great! I found the cause and fixed it. ✅
+
+---
+
+## Finding — Why tests failed (EISDIR)
+- Error: `EISDIR: illegal operation on a directory, read` came from `testNoHardcodedSecrets()` in test_security.js.
+- Cause: The test used `fs.readdirSync(__dirname)` and then attempted to `fs.readFileSync()` every entry — this includes directories (e.g., .git, `node_modules`, or other folders) which causes the `EISDIR` error when read as files.
+
+---
+
+## Fix implemented 🔧
+File updated: test_security.js
+
+What I changed:
+- Replaced `fs.readdirSync(__dirname)` with `fs.readdirSync(__dirname, { withFileTypes: true })`.
+- Skipped non-files with `dirent.isFile()` to avoid reading directories.
+- Wrapped `fs.readFileSync()` in a try/catch to ignore unreadable/binary files and to make scanning more robust.
+
+New function (high level):
+- Only reads real files and ignores directories or unreadable items.
+- Keeps the same checks for the patterns:
+  - `sk_live_[A-Za-z0-9_-]{8,}` (API key pattern)
+  - `const API_KEY = ...` assignments
+
+This change prevents EISDIR and makes the scan resilient to non-text files.
+
+---
+
+## Next steps — Re-run tests ▶️
+Run the audit and tests to confirm the fix:
+- Unix / Git Bash / WSL:
+  - `chmod +x run_security_audit.sh`
+  - run_security_audit.sh
+- Windows PowerShell:
+  - run_security_audit.ps1
+- Or direct:
+  - `node test_security.js`
+
+Expected outcome:
+- XSS and SQL injection tests remain passing.
+- EISDIR no longer occurs; the hardcoded-secret scan should complete fine.
+
+---
+
+## Recommended improvements (optional) 💡
+- Recursively scan source directories (e.g., `src`, `lib`) instead of only the repo root if you have nested code.
+- Filter by file extension (e.g., `.js`, `.ts`, `.json`, `.md`) to avoid binary files.
+- Use a binary file detector library (e.g., `isbinaryfile`) to skip binaries gracefully.
+- Consider integrating a secrets-scanning tool (GitGuardian or TruffleHog) for CI and pre-commit scans.
+- Add the test to CI to catch EISDIR early.
+
+---
+
+## Summary of commit
+- Modified: test_security.js to avoid reading directories and handle unreadable files in the secret scan.
+
+If you want, I can:
+1. Update the secret-scan to recursively scan selected directories and filter file extensions.
+2. Add a binary-file detection library to avoid scanning binaries.
+3. Add CI integration: a GitHub Actions workflow that runs run_security_audit.sh for each PR.
+
+Which follow-up do you prefer?
