@@ -1,0 +1,17 @@
+{
+  "name": "vulnerable-audit",
+  "version": "1.0.0",
+  "main": "secure_backend.js",
+  "scripts": {
+    "test-security": "node test_security.js",
+    "audit": "bash run_security_audit.sh"
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "helmet": "^6.0.0",
+    "mysql2": "^3.2.0",
+    "dotenv": "^16.0.0",
+    "jsonwebtoken": "^9.0.0"
+  },
+  "devDependencies": {}
+}
