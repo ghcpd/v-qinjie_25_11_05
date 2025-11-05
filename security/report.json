@@ -1,0 +1,48 @@
+{
+  "vulnerabilities": [
+    {
+      "id": "frontend_xss",
+      "title": "Cross-Site Scripting (XSS) via innerHTML",
+      "severity": "high",
+      "description": "Untrusted user input is injected into page using innerHTML resulting in script execution.",
+      "remediation": "Use textContent or a dedicated sanitizer (DOMPurify) and validate/encode input; enforce CSP.",
+      "file": "src/frontend/safeRenderer.js",
+      "status": "fixed"
+    },
+    {
+      "id": "backend_sql_injection",
+      "title": "SQL Injection via string interpolation",
+      "severity": "critical",
+      "description": "User-supplied query parameter inserted into SQL string leads to SQL injection.",
+      "remediation": "Use parameterized queries / prepared statements, validate input with express-validator.",
+      "file": "src/backend/userRoute.js",
+      "status": "fixed"
+    },
+    {
+      "id": "hardcoded_secret",
+      "title": "Hardcoded secret / API key",
+      "severity": "high",
+      "description": "API keys or secrets stored in repository; risk of exposure and misuse.",
+      "remediation": "Move secrets to environment variables or secret manager, add .env to .gitignore, and rotate exposed keys.",
+      "file": "src/config/keys.js",
+      "status": "mitigated"
+    },
+    {
+      "id": "idor",
+      "title": "Insecure Direct Object Reference (IDOR)",
+      "severity": "high",
+      "description": "Users can access objects by ID without authorization checks, exposing other users' data.",
+      "remediation": "Always authorize access; check that the requesting user can access the resource (req.user.id == param). Use object-level access control.",
+      "file": "src/backend/profileRoute.js",
+      "status": "fixed"
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "critical": 1,
+    "high": 3,
+    "medium": 0,
+    "low": 0
+  },
+  "generated": "2025-11-05T00:00:00Z"
+}

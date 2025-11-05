@@ -1,0 +1,16 @@
+{
+  "name": "secure-audit-sample",
+  "version": "1.0.0",
+  "scripts": {
+    "security:test": "node ./tests/test_security.js",
+    "security:audit": "bash ./run_security_audit.sh"
+  },
+  "dependencies": {
+    "express": "^4.18.4",
+    "express-validator": "^6.14.3",
+    "dotenv": "^16.0.3"
+  },
+  "engines": {
+    "node": ">=14.0"
+  }
+}
