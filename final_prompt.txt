@@ -1,0 +1,29 @@
+You are a software security engineer tasked with auditing and securing a JavaScript-based web application. The application includes both frontend (React) and backend (Node.js + Express) components.
+
+Your task is to identify, fix, and explain security vulnerabilities in the provided code and generate secure, production-ready replacements.
+
+Focus areas include:
+
+	1. Cross-Site Scripting (XSS)
+
+	2. SQL Injection
+
+	3. Insecure Direct Object References (IDOR)
+
+	4. Hardcoded secrets or exposed API keys
+
+	5. Insecure HTTP endpoints (unencrypted traffic, missing headers, etc.)
+
+Your deliverables must include:
+
+	• Secure versions of all vulnerable code blocks
+
+	• Explanations of each fix and vulnerability class
+
+	• A JSON-formatted report summarizing all detected vulnerabilities, severity levels, and mitigations
+
+	• Automated test scripts (e.g., test_security.js) that verify whether the vulnerabilities are properly mitigated
+
+	• Configuration recommendations for securing the app (e.g., Helmet setup, environment variables)
+
+	• A run_security_audit.sh script for automated auditing and reporting
